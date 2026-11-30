@@ -23,16 +23,33 @@
       </div>
     </section>
 
-    <!-- 2 + 3. COLLECTION — one large stage per product, background shifts with each -->
-    <section class="pcoll" id="collection" aria-label="Product collection">
-      <div class="pcoll__index mono" aria-hidden="true"><b id="collIdx">01</b> / 05</div>
-      <div id="collList"><!-- @collection --></div>
+    <!-- 2. THE RANGE — card grid, flagship first; filter by type -->
+    <section class="prange section" id="collection" aria-labelledby="rangeTitle">
+      <header class="section__head">
+        <p class="mono eyebrow">01 — The range</p>
+        <h2 class="display" id="rangeTitle" data-reveal>Choose your<br/>Prince.</h2>
+        <p class="section__aside">Synthetic resin and P.V.A. adhesives in drums, buckets and pouches — each made for extra bonding strength.</p>
+      </header>
+      <div class="pcards" id="rangeCards"><!-- @collectioncards --></div>
+      <div class="prange__grid" id="rangeGrid" hidden><!-- @collection --></div>
+      <div class="pidx" id="rangeIndex" hidden><!-- @collectionindex --></div>
+      <div class="ptab" id="rangePills" hidden><!-- @collectiontabs --></div>
     </section>
 
-    <!-- FINDER — filter by need (data from the product pages only) -->
+    <!-- 3. COMPARE — the range at a glance (properties as stated on each product page) -->
+    <section class="pcompare section" aria-labelledby="cmpTitle">
+      <header class="section__head">
+        <p class="mono eyebrow">02 — Compare</p>
+        <h2 class="display" id="cmpTitle" data-reveal>The range<br/>at a glance.</h2>
+        <p class="section__aside">Pack, weight and key properties side by side — exactly as stated on each product page.</p>
+      </header>
+      <div class="pcompare__wrap" tabindex="0" aria-label="Comparison table — scroll sideways on small screens"><!-- @compare --></div>
+    </section>
+
+    <!-- 4. FINDER — filter by need (data from the product pages only) -->
     <section class="finder section" aria-labelledby="fTitle">
       <header class="section__head">
-        <p class="mono eyebrow">Find your bond</p>
+        <p class="mono eyebrow">03 — Find your bond</p>
         <h2 class="display" id="fTitle" data-reveal>What are you<br/>bonding?</h2>
         <p class="section__aside">Pick an application or a property. Products are matched only on what their product pages state.</p>
       </header>

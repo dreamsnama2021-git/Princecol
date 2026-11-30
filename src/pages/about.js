@@ -1,12 +1,49 @@
-// About Us — banner hero, who we are (split), horizontal journey,
+// About Us — banner hero, who we are (two switchable layouts), horizontal journey,
 // vision & mission statements.
 import { bootPage, heroIntro, reduced } from '../site/boot.js';
 import { parallax, revealImages, counters, staggers, drawIcons } from '../site/components.js';
 import { journey } from '../data/site.js';
 
-bootPage(({ gsap }) => {
+/* "Who we are" comes in two layouts, swapped by an "Option 1 | 2" switch at the top of the section
+   (remembered for the visit; ?who=1|2 also works). 1: text + photo collage · 2: text + four numbered cards. */
+function whoSwitch(gsap, ScrollTrigger) {
+  const views = { 1: document.getElementById('who'), 2: document.getElementById('who2') };
+  if (!views[1] || !views[2]) return;
+  const bar = document.createElement('div');
+  bar.className = 'rswitch prange__switch who-switch';
+  bar.innerHTML = `<span class="mono rswitch__label" id="whoLabel">Layout</span>
+    <div class="rswitch__group" role="group" aria-labelledby="whoLabel">
+      ${['1', '2'].map((v) => `<button type="button" class="mono" data-v="${v}" aria-label="Option ${v}"><span class="rswitch__w">Option</span>${v}</button>`).join('')}
+    </div>`;
+  const cards = [...views[2].querySelectorAll('.who2__card')];
+  const set = (v, animate) => {
+    Object.entries(views).forEach(([k, el]) => { el.hidden = k !== v; });
+    // both options: top-right of the section, level with the eyebrow, so switching never moves the switch
+    views[v].querySelector(v === '2' ? '.who2__intro' : '.intro-split__media').prepend(bar);
+    bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+    try { sessionStorage.setItem('pa-who', v); } catch (e) { /* storage blocked: still switches */ }
+    if (animate && !reduced) {
+      const els = (v === '2' ? [views[2].querySelector('.who2__head'), ...views[2].querySelector('.who2__intro').children, ...cards] : [views[1].querySelector('.intro-split__text'), ...views[1].querySelectorAll('.intro-split__media figure:not([data-parallax])')]).filter((el) => el !== bar);
+      gsap.fromTo(els, { opacity: 0, y: 24 }, { opacity: 1, y: 0, stagger: 0.06, duration: 0.7, ease: 'power3.out', clearProps: 'opacity,transform' });
+    }
+    ScrollTrigger.refresh();
+  };
+  bar.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-v]');
+    if (b && b.getAttribute('aria-pressed') !== 'true') set(b.dataset.v, true);
+  });
+  let initial = new URLSearchParams(location.search).get('who');
+  if (!initial) { try { initial = sessionStorage.getItem('pa-who'); } catch (e) { /* ignore */ } }
+  set(initial === '2' ? '2' : '1', false);
+
+  // option 2: the cards rise in once when the grid scrolls into view
+  if (!reduced) gsap.from(cards, { y: 40, opacity: 0, stagger: 0.08, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: views[2].querySelector('.who2__grid'), start: 'top 85%' } });
+}
+
+bootPage(({ gsap, ScrollTrigger }) => {
   heroIntro(document.querySelector('.ghero'));
 
+  whoSwitch(gsap, ScrollTrigger);
   parallax(); revealImages(); counters(); staggers();
 
   /* ---- journey: horizontal pinned track on desktop, vertical list on phones ---- */

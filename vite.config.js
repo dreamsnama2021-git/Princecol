@@ -56,7 +56,11 @@ function sitePartials() {
             return `<title>${m.title}</title>\n  <meta name="description" content="${m.description.replace(/"/g, '&quot;')}" />\n  <meta property="og:title" content="${m.title}" />\n  <script type="application/ld+json">${m.jsonld}</script>`;
           })
           .replace(/<!--\s*@product:([\w-]+)\s*-->/g, (_, slug) => t.productPage(slug))
+          .replace(/<!--\s*@collectioncards\s*-->/g, () => t.collectionCards())
+          .replace(/<!--\s*@collectionindex\s*-->/g, () => t.collectionIndex())
+          .replace(/<!--\s*@collectiontabs\s*-->/g, () => t.collectionTabs())
           .replace(/<!--\s*@collection\s*-->/g, () => t.collection())
+          .replace(/<!--\s*@compare\s*-->/g, () => t.compareTable())
           .replace(/<!--\s*@cta\s+([\s\S]*?)-->/g, (_, j) => t.ctaBand(json(j)))
           .replace(/<!--\s*@form\s*([\s\S]*?)-->/g, (_, j) => t.enquiryForm(json(j)));
       },
