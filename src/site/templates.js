@@ -115,7 +115,7 @@ export function footer() {
     <div class="footer__mark" aria-hidden="true">PRINCECOL</div>
     <div class="footer__base mono">
       <span>© <span data-year>2026</span> | All rights reserved by Principle Adhesives Pvt Ltd</span>
-      <span>Designed &amp; Developed by <b class="footer__credit">Greens Media</b></span>
+      <span>Designed &amp; Developed by <a class="footer__credit" href="https://greensmedia.co.in/" target="_blank" rel="noopener">Greens Media</a></span>
       <a href="#top" data-link>Back to top ↑</a>
     </div>
   </footer>`;

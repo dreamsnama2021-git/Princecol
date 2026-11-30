@@ -1012,3 +1012,4 @@ small, .mega__cat, .fchip small, .viewer__count, .footer__pill { font-size: 12px
 /* footer credit: stands out on the red footer */
 .footer__credit { color: #fff; font-weight: 600; border-bottom: 1px solid rgba(255, 255, 255, 0.6); }
 @media (max-width: 599px) { .footer__base { flex-direction: column; align-items: flex-start; gap: 8px; } }
+.footer__base .footer__credit:hover, .footer__base .footer__credit:focus-visible { border-bottom-color: #fff; text-decoration: none; }
