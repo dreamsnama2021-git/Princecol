@@ -1009,3 +1009,6 @@ small, .mega__cat, .fchip small, .viewer__count, .footer__pill { font-size: 12px
 .hero__title { font-size: clamp(3rem, 9.8vw, 12rem); }
 @media (max-width: 899px) { .hero__title { font-size: clamp(2.6rem, 13vw, 6rem); } }
 @media (max-width: 899px) and (orientation: landscape) and (max-height: 520px) { .hero__title { font-size: clamp(2rem, 10.5vh, 3.6rem); } }
+/* footer credit: stands out on the red footer */
+.footer__credit { color: #fff; font-weight: 600; border-bottom: 1px solid rgba(255, 255, 255, 0.6); }
+@media (max-width: 599px) { .footer__base { flex-direction: column; align-items: flex-start; gap: 8px; } }

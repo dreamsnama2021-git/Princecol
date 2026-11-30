@@ -112,10 +112,10 @@ export function footer() {
           <p class="mono eyebrow footer__gap">Factory</p><ul><li>${esc(brand.factory)}</li></ul></div>
       </div>
     </div>
-    <div class="footer__mark" aria-hidden="true">PRINCIPLE</div>
+    <div class="footer__mark" aria-hidden="true">PRINCECOL</div>
     <div class="footer__base mono">
-      <span>© <span data-year>2026</span> Principle Adhesives Pvt Ltd</span>
-      <span>The Adhesive Experts</span>
+      <span>© <span data-year>2026</span> | All rights reserved by Principle Adhesives Pvt Ltd</span>
+      <span>Designed &amp; Developed by <b class="footer__credit">Greens Media</b></span>
       <a href="#top" data-link>Back to top ↑</a>
     </div>
   </footer>`;
