@@ -72,6 +72,14 @@ function initCtaBands() {
  * Boot a page. `setup(ctx)` builds the page's own sections and may return a promise
  * (e.g. while a WebGL stage compiles); the intro animation runs after it resolves.
  */
+/* ---------- floating WhatsApp button: on the homepage it waits until the hero (and its buttons) has scrolled away ---------- */
+export function initWaFloat() {
+  const wa = document.querySelector('.wa-float');
+  const hero = document.querySelector('main > .hero');
+  if (!wa || !hero || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([e]) => wa.classList.toggle('is-away', e.isIntersecting), { rootMargin: '0px 0px -25% 0px' }).observe(hero);
+}
+
 export async function bootPage(setup, { intro } = {}) {
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   if (!location.hash) window.scrollTo(0, 0);
@@ -94,6 +102,7 @@ export async function bootPage(setup, { intro } = {}) {
   initMagnetic();
   initTransitions();
   initForms();
+  initWaFloat();
 
   try { await setup?.(ctx); } catch (err) { console.error('[page] section setup failed', err); }
 

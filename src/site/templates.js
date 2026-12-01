@@ -118,7 +118,9 @@ export function footer() {
       <span>Designed &amp; Developed by <a class="footer__credit" href="https://greensmedia.co.in/" target="_blank" rel="noopener">Greens Media</a></span>
       <a href="#top" data-link>Back to top ↑</a>
     </div>
-  </footer>`;
+  </footer>
+  <!-- floating WhatsApp chat button, bottom-right on every page -->
+  <a href="${brand.whatsapp}" class="wa-float" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">${icon('whatsapp', 'wa-float__ico')}</a>`;
 }
 
 /* ---------------- shared enquiry form ---------------- */

@@ -12,7 +12,7 @@ import { initLinks, initNav, initCursor, initMagnetic, initReveals } from './ui/
 import { splitChars } from './ui/split.js';
 import { initThemeLinks } from './ui/theme.js';
 import './data/site.js'; // adds product page URLs etc. to the shared product data
-import { initTransitions, initMega } from './site/boot.js';
+import { initTransitions, initMega, initWaFloat } from './site/boot.js';
 
 gsap.registerPlugin(ScrollTrigger);
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -78,6 +78,7 @@ async function boot() {
   initNav();
   initMega();
   initTransitions({ enter: false }); // homepage has its own loader; curtain only plays when leaving
+  initWaFloat(); // the floating WhatsApp button waits until the hero has scrolled away
   initCursor();
   initMagnetic();
   initReveals();
