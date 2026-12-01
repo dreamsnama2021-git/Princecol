@@ -28,8 +28,6 @@ main > section { position: relative; background: var(--ink); }
 .crumbs a:hover { color: var(--accent); }
 
 /* ---------------- shared bits ---------------- */
-.frame { margin: 0; overflow: hidden; background: #fff; }
-.frame img { width: 100%; height: 100%; object-fit: cover; }
 .mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); margin-top: 10px; }
 .mini-stats li { padding: 22px 18px 0 0; display: grid; gap: 8px; }
 .mini-stats b { font-size: clamp(2.6rem, 4.6vw, 4.6rem); font-weight: 900; font-variation-settings: 'wdth' 62; line-height: 0.85; }
@@ -83,17 +81,6 @@ main > section { position: relative; background: var(--ink); }
 /* =========================================================
    ABOUT
    ========================================================= */
-.intro-split { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: calc(var(--gap) * 3); align-items: start; }
-.intro-split__text { display: grid; gap: 30px; position: sticky; top: 110px; }
-.intro-split__text .display { font-size: clamp(2.4rem, 5vw, 5.6rem); }
-.intro-split__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 32px; }
-.intro-split__cols h3 { color: var(--accent); margin-bottom: 8px; }
-.intro-split__cols p { color: var(--bone-2); font-size: 15.5px; }
-.intro-split__media { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); padding-top: 8vh; }
-.frame--tall { grid-column: 1 / -1; aspect-ratio: 470 / 590; max-height: 88vh; }
-.frame--cut { grid-column: 1 / -1; background: radial-gradient(60% 60% at 50% 55%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%); margin: -14vh 0 0 18%; z-index: 1; }
-.frame--cut img { object-fit: contain; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.45)); }
-.frame--small { grid-column: 2; aspect-ratio: 470 / 590; }
 
 .journey { overflow: hidden; border-top: 1px solid var(--line); }
 .journey__pin { min-height: 100vh; display: grid; grid-template-rows: auto 1fr; padding: 14vh 0 8vh; }
@@ -227,10 +214,6 @@ main > section { position: relative; background: var(--ink); }
   .phero__meta { display: none; }
   .eform { grid-template-columns: 1fr; }
 
-  .intro-split { grid-template-columns: 1fr; }
-  .intro-split__text { position: relative; top: 0; }
-  .intro-split__cols { grid-template-columns: 1fr; }
-  .frame--cut { margin: -10vh 0 0 8%; }
   .journey__pin { padding: 90px 0 40px; }
   .journey__head { grid-template-columns: 1fr; }
   .journey__progress { display: none; }
@@ -922,7 +905,7 @@ body[data-page='about'] .cta-band__title { font-size: clamp(2.4rem, 5.4vw, 6rem)
 .abn__strip .mono, .wstack__eyebrow, .wstack__no, .wstack__hint, .vmx__principles .mono { font-size: 12px; }
 .jstep__n { font-size: clamp(3.6rem, 6vw, 6rem); }
 .jstep__title { font-size: clamp(1.3rem, 1.8vw, 1.8rem); }
-.jstep p, .intro-split__cols p { font-size: 16px; }
+.jstep p { font-size: 16px; }
 .mini-stats b { font-size: clamp(2.4rem, 3.8vw, 4rem); }
 .vmx__principles p { font-size: 16px; }
 
@@ -1359,7 +1342,6 @@ body[data-page='about'] .cta-band__title { font-size: clamp(2.4rem, 5.4vw, 6rem)
 /* ================= About — "Who we are": layout switch + option 2 (text + four numbered cards, no photo collage) ================= */
 .who-switch { grid-column: 1 / -1; }
 .rswitch.who-switch button { white-space: nowrap; }
-.who2[hidden], .intro-split[hidden] { display: none; }
 .who2__top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: calc(var(--gap) * 3); align-items: end; margin-bottom: clamp(44px, 7vh, 80px); }
 .who2__head { display: grid; gap: 22px; }
 .who2__head .display { font-size: clamp(2.4rem, 5vw, 5.6rem); }
@@ -1383,19 +1365,6 @@ body[data-page='about'] .cta-band__title { font-size: clamp(2.4rem, 5.4vw, 6rem)
 @media (max-width: 640px) {
   .who2__grid { grid-template-columns: minmax(0, 1fr); }
   .who-switch { justify-content: flex-start; }
-}
-@media (max-width: 899px) {
-  .ghero + .section[hidden] + .section { padding-top: 28px; }
-}
-/* option 1: the switch sits top-right, level with the "01 — Who we are" eyebrow and flush with the image's right edge */
-@media (min-width: 900px) {
-  .intro-split__media { position: relative; }
-  .intro-split__media > .who-switch { position: absolute; top: -13px; right: 0; margin: 0; }
-}
-/* option 2: the switch sits in the same top-right spot as option 1 (top of the intro column, level with the eyebrow) */
-@media (min-width: 1101px) {
-  .who2__top { align-items: start; }
-  .who2__intro > .who-switch { margin: -13px 0 0; }
 }
 
 /* ================= Product detail — layout switch + option 2 (one product sheet) ================= */
