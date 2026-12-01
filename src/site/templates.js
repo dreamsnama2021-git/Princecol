@@ -352,7 +352,7 @@ export function productPage(slug) {
 /* ---------------- products listing: one cinematic stage per product ---------------- */
 /* Products page — the range as a card grid (flagship first, wide), and a compare-at-a-glance table.
    Everything shown comes from the product data / product pages. */
-/* Option 1 of the range: detailed cards (flagship wide), all data from the product pages. */
+/* The range: detailed cards (flagship wide), all data from the product pages. */
 export function collectionCards() {
   return products.map((p, i) => {
     const feats = productFeaturesFull[p.id].slice(0, 3);
@@ -374,63 +374,6 @@ export function collectionCards() {
       </div>
     </article>`;
   }).join('');
-}
-
-/* Option 3 of the range: an index of names beside one large preview (built to hold up to ~10 products).
-   Phones: a compact two-column tile grid. */
-export function collectionIndex() {
-  const total = String(products.length).padStart(2, '0');
-  return `
-    <div class="pidx__view"><ol class="pidx__list">${products.map((p, i) => `
-      <li><a class="pidx__item${i === 0 ? ' is-on' : ''}" href="${p.url}" data-i="${i}">
-        <span class="pidx__n mono">${String(i + 1).padStart(2, '0')}</span>
-        <span class="pidx__thumb"><img src="${p.image}" alt="" loading="lazy" decoding="async" width="638" height="526" /></span>
-        <span class="pidx__text"><span class="pidx__name">${p.code}</span><span class="pidx__cat mono">${p.category}</span></span>
-        <span class="pidx__go" aria-hidden="true">→</span>
-      </a></li>`).join('')}
-    </ol></div>
-    <div class="pidx__stage" aria-hidden="true">
-      <div class="pidx__panel">${products.map((p, i) => `
-        <img class="pidx__img${i === 0 ? ' is-on' : ''}" data-i="${i}" src="${p.image}" alt="" decoding="async" width="638" height="526" />`).join('')}
-        <span class="pidx__count mono"><b class="pidx__cur">01</b> / ${total}</span>
-      </div>
-      <div class="pidx__cap"><span class="pidx__capname">${products[0].code}</span><span class="pidx__capsub mono">${products[0].name}</span></div>
-    </div>`;
-}
-
-/* Option 4 of the range: a column of pill tabs (one per product, built for up to ~10), the product image,
-   and its details — hovering or clicking a pill swaps the image and details. */
-export function collectionTabs() {
-  return `
-    <div class="ptab__pills" role="tablist" aria-label="Prince products" aria-orientation="vertical">${products.map((p, i) => `
-      <button type="button" class="ptab__pill${i === 0 ? ' is-on' : ''}" role="tab" id="ptab-${p.id}" aria-selected="${i === 0}" aria-controls="ptab-panel" tabindex="${i === 0 ? 0 : -1}" data-i="${i}">
-        <span class="ptab__label">${p.code}</span><span class="ptab__knob" aria-hidden="true"></span>
-      </button>`).join('')}
-    </div>
-    <div class="ptab__media" aria-hidden="true">${products.map((p, i) => `
-      <img class="ptab__img${i === 0 ? ' is-on' : ''}" src="${p.image}" alt="" decoding="async" width="638" height="526" />`).join('')}
-    </div>
-    <div class="ptab__info" id="ptab-panel" role="tabpanel" aria-labelledby="ptab-${products[0].id}">${products.map((p, i) => `
-      <div class="ptab__body${i === 0 ? ' is-on' : ''}"${i === 0 ? '' : ' aria-hidden="true"'}>
-        <p class="ptab__cat mono">${p.category}</p>
-        <h3 class="ptab__name">${p.code}</h3>
-        <p class="ptab__sub">${p.name}</p>
-        <p class="ptab__desc">${p.description}</p>
-        <ul class="ptab__feats">${productFeaturesFull[p.id].slice(0, 4).map((f) => `<li>${icon(featureIcon(f), 'ptab__ico')}<span>${f}</span></li>`).join('')}</ul>
-        <a class="btn ptab__btn" href="${p.url}"${i === 0 ? '' : ' tabindex="-1"'}><span>View details</span></a>
-      </div>`).join('')}
-    </div>`;
-}
-
-export function collection() {
-  return products.map((p, i) => `
-    <a class="pmin${i < 2 ? ' pmin--lg' : ''}" href="${p.url}">
-      <span class="pmin__media"><img src="${p.image}" alt="${esc(p.code)} — drum and pouch" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async" width="638" height="526" /></span>
-      <span class="pmin__info">
-        <span class="pmin__text"><span class="pmin__name">${p.code}</span><span class="pmin__sub">${p.category}</span></span>
-        <span class="pmin__go" aria-hidden="true">→</span>
-      </span>
-    </a>`).join('');
 }
 
 const CMP_PROPS = ['water', 'heat', 'termite', 'setting', 'coverage', 'bond'];
